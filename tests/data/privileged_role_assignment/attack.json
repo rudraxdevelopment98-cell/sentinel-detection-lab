@@ -1,0 +1,19 @@
+{
+ "note": "Synthetic data from lab/generate.py",
+ "now": "2026-03-02T10:00:00Z",
+ "expect": {
+  "Account": [
+   "j.taylor@pennine.example"
+  ],
+  "IP": [
+   "192.0.2.44"
+  ]
+ },
+ "tables": {
+  "AuditLogs": [
+   {"TimeGenerated": "2026-03-02T09:10:00Z", "ActivityDateTime": "2026-03-02T09:10:00Z", "Id": "Directory_465b69a3-0276-4c95-9321-286fd66666e4", "CorrelationId": "cc8f0a0d-fea3-4772-beb6-de1717ed0405", "OperationName": "Add member to role", "ActivityDisplayName": "Add member to role", "Category": "RoleManagement", "LoggedByService": "Core Directory", "Result": "success", "InitiatedBy": {"user": {"id": "93161951-bba5-5538-badd-0e5172676f6b", "userPrincipalName": "adm-r.clarke@pennine.example", "ipAddress": "203.0.113.10", "roles": []}}, "TargetResources": [{"id": "adf05e77-3919-5d94-b96d-0dbdf41aa112", "type": "User", "userPrincipalName": "w.green@pennine.example", "modifiedProperties": [{"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Directory Readers\""}]}], "AdditionalDetails": [], "Type": "AuditLogs"},
+   {"TimeGenerated": "2026-03-02T09:20:00Z", "ActivityDateTime": "2026-03-02T09:20:00Z", "Id": "Directory_ad32ad80-1454-4709-a1e3-568535cf1701", "CorrelationId": "9497c74e-f611-49d6-9880-9e2276c1d66b", "OperationName": "Add member to role", "ActivityDisplayName": "Add member to role", "Category": "RoleManagement", "LoggedByService": "Core Directory", "Result": "success", "InitiatedBy": {"app": {"displayName": "MS-PIM", "servicePrincipalId": "29108038-c743-5f28-8046-f77f3452747d"}}, "TargetResources": [{"id": "93161951-bba5-5538-badd-0e5172676f6b", "type": "User", "userPrincipalName": "adm-r.clarke@pennine.example", "modifiedProperties": [{"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}], "AdditionalDetails": [], "Type": "AuditLogs"},
+   {"TimeGenerated": "2026-03-02T09:40:00Z", "ActivityDateTime": "2026-03-02T09:40:00Z", "Id": "Directory_99620901-118c-4835-ba94-12fb5069095b", "CorrelationId": "4aa1acf1-9c86-4d50-a6ba-0bdb08601a20", "OperationName": "Add member to role", "ActivityDisplayName": "Add member to role", "Category": "RoleManagement", "LoggedByService": "Core Directory", "Result": "success", "InitiatedBy": {"user": {"id": "daa5c93d-92e7-5f1f-8701-7f3cd9320bce", "userPrincipalName": "h.ali@pennine.example", "ipAddress": "192.0.2.44", "roles": []}}, "TargetResources": [{"id": "7def767e-3d0d-52f8-bd2a-f4b47a778461", "type": "User", "userPrincipalName": "j.taylor@pennine.example", "modifiedProperties": [{"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}], "AdditionalDetails": [], "Type": "AuditLogs"}
+  ]
+ }
+}

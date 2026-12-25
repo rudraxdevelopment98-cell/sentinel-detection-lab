@@ -1,0 +1,19 @@
+{
+ "note": "Synthetic data from lab/generate.py",
+ "now": "2026-03-02T10:00:00Z",
+ "expect": {
+  "Host": [
+   "SRV-FILE01.pennine.example"
+  ],
+  "Account": [
+   "h.ali"
+  ]
+ },
+ "tables": {
+  "SecurityEvent": [
+   {"TimeGenerated": "2026-03-02T09:15:00Z", "EventID": 1102, "Activity": "1102 - The audit log was cleared.", "Computer": "IMGBUILD01.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent", "SubjectUserName": "svc-imagebuild", "SubjectDomainName": "PENNINE"},
+   {"TimeGenerated": "2026-03-02T09:30:00Z", "EventID": 1100, "Activity": "1100 - The event logging service has shut down.", "Computer": "LT-104.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent"},
+   {"TimeGenerated": "2026-03-02T09:48:00Z", "EventID": 1102, "Activity": "1102 - The audit log was cleared.", "Computer": "SRV-FILE01.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent", "SubjectUserName": "h.ali", "SubjectDomainName": "PENNINE"}
+  ]
+ }
+}

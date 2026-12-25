@@ -1,0 +1,55 @@
+# Logic: ten or more wrong passwords (50126) for one account from one IP address, followed within
+#   30 minutes by a sign-in from the same address where the password was right. 50074, 50076 and
+#   50079 count as "password was right": Entra ID only asks for MFA after the password is accepted,
+#   so the attacker already has a working password even though the sign-in did not finish.
+# False positives: a script or phone with an old password that someone fixes; a user who guesses
+#   many times and then remembers.
+# Tuning: raise FailureThreshold if users often retry. Smart Lockout stops many attacks at ten bad
+#   attempts by default, so a much higher threshold may never be reached. queryPeriod is one hour
+#   longer than queryFrequency so an attack across the boundary is still seen whole; the price is
+#   that one attack can raise two alerts.
+id: 7f43ec4e-2492-4aae-9436-65fcb99b1e70
+name: Brute force followed by an accepted password
+description: Identifies an account with many wrong passwords from one IP address and then a correct password from the same address. Check whether the sign-in was completed and reset the password.
+severity: High
+status: Available
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - SigninLogs
+queryFrequency: 1h
+queryPeriod: 2h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - CredentialAccess
+relevantTechniques:
+  - T1110.001
+query: |
+  let FailureThreshold = 10;
+  let Window = 30m;
+  let WrongPasswords = SigninLogs
+  | where ResultType == "50126"
+  | project UserPrincipalName, IPAddress, FailureTime = TimeGenerated;
+  SigninLogs
+  | where ResultType in ("0", "50074", "50076", "50079")
+  | project UserPrincipalName, IPAddress, AcceptedTime = TimeGenerated, ResultType, AppDisplayName, Location
+  | join kind=inner WrongPasswords on UserPrincipalName, IPAddress
+  | where FailureTime between ((AcceptedTime - Window) .. AcceptedTime)
+  | summarize Failures = count(), StartTime = min(FailureTime)
+      by UserPrincipalName, IPAddress, AcceptedTime, ResultType, AppDisplayName, Location
+  | where Failures >= FailureThreshold
+  // The user may sign in to several apps afterwards. Keep the first accepted password only.
+  | summarize arg_min(AcceptedTime, *) by UserPrincipalName, IPAddress
+  | project StartTime, EndTime = AcceptedTime, UserPrincipalName, IPAddress, Failures, ResultType, AppDisplayName, Location
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: UserPrincipalName
+  - entityType: IP
+    fieldMappings:
+      - identifier: Address
+        columnName: IPAddress
+version: 1.0.0
+kind: Scheduled

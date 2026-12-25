@@ -1,0 +1,50 @@
+# Logic: a local account is created (4720) and the same account is added to the local Administrators
+#   group (4732) on the same computer within an hour. 4732 names the member only by SID, so the
+#   join is on the SID. The group is matched by its fixed SID because its name is translated on
+#   non-English Windows.
+# False positives: a technician building a machine by hand, or an installer that creates a service
+#   account with admin rights.
+# Tuning: exclude build hosts by name if imaging creates accounts. An existing account that is added
+#   to Administrators does not fire here; that is common helpdesk work and needs its own rule.
+id: 1a29d7ed-ed00-4de4-98bf-df0bcb11ee75
+name: New local account added to Administrators
+description: Identifies a local account that was created and then added to the local Administrators group within an hour, a common way to keep access to a computer.
+severity: Medium
+status: Available
+requiredDataConnectors:
+  - connectorId: WindowsSecurityEvents
+    dataTypes:
+      - SecurityEvent
+queryFrequency: 1h
+queryPeriod: 2h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - Persistence
+  - PrivilegeEscalation
+relevantTechniques:
+  - T1136.001
+  - T1098.007
+query: |
+  let Created = SecurityEvent
+  | where EventID == 4720
+  | project Computer, NewAccountSid = TargetSid, NewAccount = TargetUserName, CreatedTime = TimeGenerated, CreatedBy = SubjectUserName;
+  SecurityEvent
+  | where EventID == 4732 and TargetSid == "S-1-5-32-544"
+  | project Computer, NewAccountSid = MemberSid, AddedTime = TimeGenerated, AddedBy = SubjectUserName
+  | join kind=inner Created on Computer, NewAccountSid
+  | where AddedTime between (CreatedTime .. (CreatedTime + 1h))
+  | project StartTime = CreatedTime, EndTime = AddedTime, Computer, NewAccount, NewAccountSid, CreatedBy, AddedBy
+entityMappings:
+  - entityType: Host
+    fieldMappings:
+      - identifier: HostName
+        columnName: Computer
+  - entityType: Account
+    fieldMappings:
+      - identifier: Name
+        columnName: NewAccount
+      - identifier: Sid
+        columnName: NewAccountSid
+version: 1.0.0
+kind: Scheduled

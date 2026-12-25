@@ -1,0 +1,55 @@
+# Logic: two successful sign-ins in a row by one account, more than 500 km apart, that would need a
+#   speed above 900 km/h (about the cruising speed of an airliner).
+# False positives: VPN and proxy exits, and mobile networks that place a phone in the wrong city. The
+#   500 km floor removes most of the mobile cases.
+# Tuning: list your own VPN and office exit addresses in CorporateEgress (a watchlist in a real
+#   workspace). Those rows are ignored completely, so an attacker who is already on the VPN is not seen
+#   here. Personal VPNs still fire and need an analyst.
+id: 40fc9c36-b2d7-49a6-b0a2-2aeea0bd45d1
+name: Impossible travel between two sign-ins
+description: Identifies two successful sign-ins by one account from places too far apart to travel between in the time available, which can mean stolen credentials or a stolen session.
+severity: Medium
+status: Available
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - SigninLogs
+queryFrequency: 1h
+queryPeriod: 1d
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - InitialAccess
+relevantTechniques:
+  - T1078.004
+query: |
+  let CorporateEgress = dynamic(["203.0.113.10/32", "203.0.113.50/32"]);
+  let MinDistanceKm = 500;
+  let MaxSpeedKmh = 900;
+  SigninLogs
+  | where ResultType == "0"
+  // The function returns null for an IPv6 address. Without coalesce every IPv6 sign-in would be dropped.
+  | where not(coalesce(ipv4_is_in_any_range(IPAddress, CorporateEgress), false))
+  | extend Lat = toreal(LocationDetails.geoCoordinates.latitude), Lon = toreal(LocationDetails.geoCoordinates.longitude),
+      Place = strcat(tostring(LocationDetails.city), ", ", tostring(LocationDetails.countryOrRegion))
+  | where isnotnull(Lat) and isnotnull(Lon)
+  | sort by UserPrincipalName asc, TimeGenerated asc
+  | extend PrevUser = prev(UserPrincipalName), PrevTime = prev(TimeGenerated), PrevIP = prev(IPAddress),
+      PrevPlace = prev(Place), PrevLat = prev(Lat), PrevLon = prev(Lon)
+  | where PrevUser == UserPrincipalName
+  | extend DistanceKm = round(geo_distance_2points(PrevLon, PrevLat, Lon, Lat) / 1000), Hours = (TimeGenerated - PrevTime) / 1h
+  // Compare distance with speed * time, not distance / time, so two sign-ins in the same second are safe.
+  | where DistanceKm > MinDistanceKm and DistanceKm > MaxSpeedKmh * Hours
+  | project StartTime = PrevTime, EndTime = TimeGenerated, UserPrincipalName, PrevPlace, PrevIP, Place, IPAddress,
+      DistanceKm, Hours = round(Hours, 2), AppDisplayName
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: UserPrincipalName
+  - entityType: IP
+    fieldMappings:
+      - identifier: Address
+        columnName: IPAddress
+version: 1.0.0
+kind: Scheduled

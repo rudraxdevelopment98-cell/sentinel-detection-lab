@@ -1,0 +1,6 @@
+// Everything the directory recorded about this app ID. The display name is chosen by the attacker, so it is not used.
+AuditLogs
+| where TargetResources has "c2a1b6f4-77de-4b0f-a4c5-0e9d3b1f7a10"
+| project TimeGenerated, OperationName, Result, UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName),
+    IPAddress = tostring(InitiatedBy.user.ipAddress), CorrelationId
+| order by TimeGenerated asc

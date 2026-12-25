@@ -1,0 +1,10 @@
+[
+ {"fact": "The password of o.hughes was accepted from 192.0.2.44 at 02:33", "rows": [["Q0-1"], ["Q1-19"], ["Q2-3"]], "mentions": ["o.hughes", "02:33"]},
+ {"fact": "192.0.2.44 tried 24 accounts", "rows": [["Q1-1", "Q1-2", "Q1-3", "Q1-4", "Q1-5", "Q1-6", "Q1-7", "Q1-8", "Q1-9", "Q1-10", "Q1-11", "Q1-12", "Q1-13", "Q1-14", "Q1-15", "Q1-16", "Q1-17", "Q1-18", "Q1-19", "Q1-20", "Q1-21", "Q1-22", "Q1-23", "Q1-24"]], "mentions": ["24", "192.0.2.44"]},
+ {"fact": "At 03:05 the account was asked to enrol for MFA (50079)", "rows": [["Q2-4"]], "mentions": ["03:05"]},
+ {"fact": "Security info was registered at 03:07 from 192.0.2.61", "rows": [["Q3-1"]], "mentions": ["03:07", "192.0.2.61"]},
+ {"fact": "A sign-in from 192.0.2.61 succeeded at 03:08", "rows": [["Q2-5"]], "mentions": ["03:08", "192.0.2.61"]},
+ {"fact": "Mail was read between 03:10 and 03:15", "rows": [["Q4-1", "Q4-2", "Q4-3"]], "mentions": ["03:10", "03:15"]},
+ {"fact": "4 files were downloaded from the Finance site", "rows": [["Q4-4", "Q4-5", "Q4-6", "Q4-7"]], "mentions": ["4", "Finance"]},
+ {"fact": "The real user failed MFA 3 times from 203.0.113.10", "rows": [["Q2-7", "Q2-8", "Q2-9"]], "mentions": ["3", "203.0.113.10"]}
+]
