@@ -9,7 +9,7 @@
 - [x] 7. Playbooks for the first two investigations
 - [x] 8. Deployment guide
 - [x] AI component: summary draft, citation checker, evaluation
-- [ ] Clean clone test of the README
+- [x] Clean clone test of the README
 
 Owner parts are tracked in [MY-PARTS.md](MY-PARTS.md).
 
