@@ -1,0 +1,470 @@
+[
+ {
+  "id": "Q0",
+  "name": "alert",
+  "query": "Output of detections rule legacy_auth_signin at 2026-03-03T03:00:00Z",
+  "rows": [
+   {
+    "row": "Q0-1",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "Location": "RO",
+    "UserAgent": "",
+    "StartTime": "2026-03-03T02:33:32Z",
+    "EndTime": "2026-03-03T02:33:32Z",
+    "SignIns": 1
+   }
+  ]
+ },
+ {
+  "id": "Q1",
+  "name": "01_source_address",
+  "query": "// Is this one odd sign-in, or part of something bigger? Everything from the address in the alert.\nSigninLogs\n| where IPAddress == \"192.0.2.44\"\n| summarize Attempts = count(), First = min(TimeGenerated), Last = max(TimeGenerated)\n    by UserPrincipalName, IPAddress, ClientAppUsed, ResultType\n| order by First asc",
+  "rows": [
+   {
+    "row": "Q1-1",
+    "UserPrincipalName": "w.green@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 2,
+    "First": "2026-03-03T02:05:26Z",
+    "Last": "2026-03-03T02:53:16Z"
+   },
+   {
+    "row": "Q1-2",
+    "UserPrincipalName": "t.brown@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 2,
+    "First": "2026-03-03T02:07:01Z",
+    "Last": "2026-03-03T02:54:42Z"
+   },
+   {
+    "row": "Q1-3",
+    "UserPrincipalName": "g.wright@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 2,
+    "First": "2026-03-03T02:08:26Z",
+    "Last": "2026-03-03T02:56:31Z"
+   },
+   {
+    "row": "Q1-4",
+    "UserPrincipalName": "y.lopez@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 2,
+    "First": "2026-03-03T02:09:50Z",
+    "Last": "2026-03-03T02:58:09Z"
+   },
+   {
+    "row": "Q1-5",
+    "UserPrincipalName": "p.novak@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 2,
+    "First": "2026-03-03T02:11:20Z",
+    "Last": "2026-03-03T02:59:22Z"
+   },
+   {
+    "row": "Q1-6",
+    "UserPrincipalName": "a.patel@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 2,
+    "First": "2026-03-03T02:13:21Z",
+    "Last": "2026-03-03T03:01:10Z"
+   },
+   {
+    "row": "Q1-7",
+    "UserPrincipalName": "m.oconnor@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 2,
+    "First": "2026-03-03T02:14:30Z",
+    "Last": "2026-03-03T03:02:50Z"
+   },
+   {
+    "row": "Q1-8",
+    "UserPrincipalName": "b.jones@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:16:10Z",
+    "Last": "2026-03-03T02:16:10Z"
+   },
+   {
+    "row": "Q1-9",
+    "UserPrincipalName": "l.chen@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:18:10Z",
+    "Last": "2026-03-03T02:18:10Z"
+   },
+   {
+    "row": "Q1-10",
+    "UserPrincipalName": "e.kowalski@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:19:15Z",
+    "Last": "2026-03-03T02:19:15Z"
+   },
+   {
+    "row": "Q1-11",
+    "UserPrincipalName": "i.khan@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:20:57Z",
+    "Last": "2026-03-03T02:20:57Z"
+   },
+   {
+    "row": "Q1-12",
+    "UserPrincipalName": "d.evans@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:22:42Z",
+    "Last": "2026-03-03T02:22:42Z"
+   },
+   {
+    "row": "Q1-13",
+    "UserPrincipalName": "s.ahmed@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:24:26Z",
+    "Last": "2026-03-03T02:24:26Z"
+   },
+   {
+    "row": "Q1-14",
+    "UserPrincipalName": "j.taylor@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:25:37Z",
+    "Last": "2026-03-03T02:25:37Z"
+   },
+   {
+    "row": "Q1-15",
+    "UserPrincipalName": "u.eze@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:27:32Z",
+    "Last": "2026-03-03T02:27:32Z"
+   },
+   {
+    "row": "Q1-16",
+    "UserPrincipalName": "z.hall@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:29:03Z",
+    "Last": "2026-03-03T02:29:03Z"
+   },
+   {
+    "row": "Q1-17",
+    "UserPrincipalName": "f.begum@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:30:29Z",
+    "Last": "2026-03-03T02:30:29Z"
+   },
+   {
+    "row": "Q1-18",
+    "UserPrincipalName": "r.clarke@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:31:55Z",
+    "Last": "2026-03-03T02:31:55Z"
+   },
+   {
+    "row": "Q1-19",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "0",
+    "Attempts": 1,
+    "First": "2026-03-03T02:33:32Z",
+    "Last": "2026-03-03T02:33:32Z"
+   },
+   {
+    "row": "Q1-20",
+    "UserPrincipalName": "v.singh@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:35:25Z",
+    "Last": "2026-03-03T02:35:25Z"
+   },
+   {
+    "row": "Q1-21",
+    "UserPrincipalName": "h.ali@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:36:45Z",
+    "Last": "2026-03-03T02:36:45Z"
+   },
+   {
+    "row": "Q1-22",
+    "UserPrincipalName": "c.murphy@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:38:43Z",
+    "Last": "2026-03-03T02:38:43Z"
+   },
+   {
+    "row": "Q1-23",
+    "UserPrincipalName": "k.osei@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:40:09Z",
+    "Last": "2026-03-03T02:40:09Z"
+   },
+   {
+    "row": "Q1-24",
+    "UserPrincipalName": "n.shah@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "50126",
+    "Attempts": 1,
+    "First": "2026-03-03T02:41:40Z",
+    "Last": "2026-03-03T02:41:40Z"
+   }
+  ]
+ },
+ {
+  "id": "Q2",
+  "name": "02_account_signins",
+  "query": "// What did the account do before and after the alert, and from where?\nSigninLogs\n| where UserPrincipalName == \"o.hughes@pennine.example\"\n| project TimeGenerated, UserPrincipalName, IPAddress, Location, ClientAppUsed, AppDisplayName, ResultType, ResultDescription\n| order by TimeGenerated asc",
+  "rows": [
+   {
+    "row": "Q2-1",
+    "TimeGenerated": "2026-03-02T08:20:38Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "Location": "GB",
+    "ClientAppUsed": "Browser",
+    "AppDisplayName": "Office 365 Exchange Online",
+    "ResultType": "0",
+    "ResultDescription": ""
+   },
+   {
+    "row": "Q2-2",
+    "TimeGenerated": "2026-03-02T08:23:05Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "Location": "GB",
+    "ClientAppUsed": "Mobile Apps and Desktop clients",
+    "AppDisplayName": "Microsoft Teams",
+    "ResultType": "0",
+    "ResultDescription": ""
+   },
+   {
+    "row": "Q2-3",
+    "TimeGenerated": "2026-03-03T02:33:32Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "192.0.2.44",
+    "Location": "RO",
+    "ClientAppUsed": "Authenticated SMTP",
+    "AppDisplayName": "Office 365 Exchange Online",
+    "ResultType": "0",
+    "ResultDescription": ""
+   },
+   {
+    "row": "Q2-4",
+    "TimeGenerated": "2026-03-03T03:05:20Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "192.0.2.61",
+    "Location": "RO",
+    "ClientAppUsed": "Browser",
+    "AppDisplayName": "OfficeHome",
+    "ResultType": "50079",
+    "ResultDescription": "User needs to enroll for multi-factor authentication."
+   },
+   {
+    "row": "Q2-5",
+    "TimeGenerated": "2026-03-03T03:08:34Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "192.0.2.61",
+    "Location": "RO",
+    "ClientAppUsed": "Browser",
+    "AppDisplayName": "OfficeHome",
+    "ResultType": "0",
+    "ResultDescription": ""
+   },
+   {
+    "row": "Q2-6",
+    "TimeGenerated": "2026-03-03T03:19:13Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "192.0.2.61",
+    "Location": "RO",
+    "ClientAppUsed": "Browser",
+    "AppDisplayName": "Office 365 SharePoint Online",
+    "ResultType": "0",
+    "ResultDescription": ""
+   },
+   {
+    "row": "Q2-7",
+    "TimeGenerated": "2026-03-03T08:52:20Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "Location": "GB",
+    "ClientAppUsed": "Browser",
+    "AppDisplayName": "Office 365 Exchange Online",
+    "ResultType": "500121",
+    "ResultDescription": "Authentication failed during strong authentication request."
+   },
+   {
+    "row": "Q2-8",
+    "TimeGenerated": "2026-03-03T08:53:10Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "Location": "GB",
+    "ClientAppUsed": "Browser",
+    "AppDisplayName": "Office 365 Exchange Online",
+    "ResultType": "500121",
+    "ResultDescription": "Authentication failed during strong authentication request."
+   },
+   {
+    "row": "Q2-9",
+    "TimeGenerated": "2026-03-03T08:54:21Z",
+    "UserPrincipalName": "o.hughes@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "Location": "GB",
+    "ClientAppUsed": "Browser",
+    "AppDisplayName": "Office 365 Exchange Online",
+    "ResultType": "500121",
+    "ResultDescription": "Authentication failed during strong authentication request."
+   }
+  ]
+ },
+ {
+  "id": "Q3",
+  "name": "03_account_changes",
+  "query": "// Did anyone change the account, for example its MFA methods or roles?\nAuditLogs\n| where tostring(InitiatedBy.user.userPrincipalName) == \"o.hughes@pennine.example\"\n    or TargetResources has \"o.hughes@pennine.example\"\n| project TimeGenerated, OperationName, Result, InitiatedBy = tostring(InitiatedBy.user.userPrincipalName),\n    IPAddress = tostring(InitiatedBy.user.ipAddress), AdditionalDetails\n| order by TimeGenerated asc",
+  "rows": [
+   {
+    "row": "Q3-1",
+    "TimeGenerated": "2026-03-03T03:07:12Z",
+    "OperationName": "User registered security info",
+    "Result": "success",
+    "InitiatedBy": "o.hughes@pennine.example",
+    "IPAddress": "192.0.2.61",
+    "AdditionalDetails": [
+     {
+      "key": "AuthenticationMethod",
+      "value": "Authenticator App"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "Q4",
+  "name": "04_data_touched",
+  "query": "// What was read or taken from the two addresses?\nOfficeActivity\n| where ClientIP in (\"192.0.2.44\", \"192.0.2.61\")\n| project TimeGenerated, UserId, Operation, ClientIP, Site_Url, SourceFileName\n| order by TimeGenerated asc",
+  "rows": [
+   {
+    "row": "Q4-1",
+    "TimeGenerated": "2026-03-03T03:10:50Z",
+    "UserId": "o.hughes@pennine.example",
+    "Operation": "MailItemsAccessed",
+    "ClientIP": "192.0.2.61",
+    "Site_Url": "",
+    "SourceFileName": ""
+   },
+   {
+    "row": "Q4-2",
+    "TimeGenerated": "2026-03-03T03:12:16Z",
+    "UserId": "o.hughes@pennine.example",
+    "Operation": "MailItemsAccessed",
+    "ClientIP": "192.0.2.61",
+    "Site_Url": "",
+    "SourceFileName": ""
+   },
+   {
+    "row": "Q4-3",
+    "TimeGenerated": "2026-03-03T03:15:16Z",
+    "UserId": "o.hughes@pennine.example",
+    "Operation": "MailItemsAccessed",
+    "ClientIP": "192.0.2.61",
+    "Site_Url": "",
+    "SourceFileName": ""
+   },
+   {
+    "row": "Q4-4",
+    "TimeGenerated": "2026-03-03T03:20:20Z",
+    "UserId": "o.hughes@pennine.example",
+    "Operation": "FileDownloaded",
+    "ClientIP": "192.0.2.61",
+    "Site_Url": "https://pennine.example/sites/Finance/",
+    "SourceFileName": "Supplier bank details.xlsx"
+   },
+   {
+    "row": "Q4-5",
+    "TimeGenerated": "2026-03-03T03:22:23Z",
+    "UserId": "o.hughes@pennine.example",
+    "Operation": "FileDownloaded",
+    "ClientIP": "192.0.2.61",
+    "Site_Url": "https://pennine.example/sites/Finance/",
+    "SourceFileName": "Payment run February.xlsx"
+   },
+   {
+    "row": "Q4-6",
+    "TimeGenerated": "2026-03-03T03:24:26Z",
+    "UserId": "o.hughes@pennine.example",
+    "Operation": "FileDownloaded",
+    "ClientIP": "192.0.2.61",
+    "Site_Url": "https://pennine.example/sites/Finance/",
+    "SourceFileName": "Payroll contacts.xlsx"
+   },
+   {
+    "row": "Q4-7",
+    "TimeGenerated": "2026-03-03T03:26:22Z",
+    "UserId": "o.hughes@pennine.example",
+    "Operation": "FileDownloaded",
+    "ClientIP": "192.0.2.61",
+    "Site_Url": "https://pennine.example/sites/Finance/",
+    "SourceFileName": "Budget 2026.xlsx"
+   }
+  ]
+ },
+ {
+  "id": "Q5",
+  "name": "05_other_accounts",
+  "query": "// Did any other account get past the password check from either address?\nSigninLogs\n| where IPAddress in (\"192.0.2.44\", \"192.0.2.61\")\n| where UserPrincipalName != \"o.hughes@pennine.example\" and ResultType != \"50126\"\n| project TimeGenerated, UserPrincipalName, IPAddress, ResultType\n| order by TimeGenerated asc",
+  "rows": []
+ }
+]
