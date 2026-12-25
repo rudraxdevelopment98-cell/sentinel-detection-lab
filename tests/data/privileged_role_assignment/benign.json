@@ -1,0 +1,11 @@
+{
+ "note": "Synthetic data from lab/generate.py",
+ "now": "2026-03-02T10:00:00Z",
+ "near_miss": "an admin who activates an eligible Global Administrator role through PIM, and a low-privilege role",
+ "tables": {
+  "AuditLogs": [
+   {"TimeGenerated": "2026-03-02T09:10:00Z", "ActivityDateTime": "2026-03-02T09:10:00Z", "Id": "Directory_030981ac-ebdd-40b0-902a-00210a4e3992", "CorrelationId": "c764163d-29aa-4f46-ab14-3e85f7bc32e9", "OperationName": "Add member to role", "ActivityDisplayName": "Add member to role", "Category": "RoleManagement", "LoggedByService": "Core Directory", "Result": "success", "InitiatedBy": {"user": {"id": "93161951-bba5-5538-badd-0e5172676f6b", "userPrincipalName": "adm-r.clarke@pennine.example", "ipAddress": "203.0.113.10", "roles": []}}, "TargetResources": [{"id": "adf05e77-3919-5d94-b96d-0dbdf41aa112", "type": "User", "userPrincipalName": "w.green@pennine.example", "modifiedProperties": [{"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Directory Readers\""}]}], "AdditionalDetails": [], "Type": "AuditLogs"},
+   {"TimeGenerated": "2026-03-02T09:20:00Z", "ActivityDateTime": "2026-03-02T09:20:00Z", "Id": "Directory_f1a21fe6-26ec-488a-b868-dc56e01feba9", "CorrelationId": "a19861f2-6421-4377-b2d3-0413bdc429b7", "OperationName": "Add member to role", "ActivityDisplayName": "Add member to role", "Category": "RoleManagement", "LoggedByService": "Core Directory", "Result": "success", "InitiatedBy": {"app": {"displayName": "MS-PIM", "servicePrincipalId": "29108038-c743-5f28-8046-f77f3452747d"}}, "TargetResources": [{"id": "93161951-bba5-5538-badd-0e5172676f6b", "type": "User", "userPrincipalName": "adm-r.clarke@pennine.example", "modifiedProperties": [{"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}], "AdditionalDetails": [], "Type": "AuditLogs"}
+  ]
+ }
+}
