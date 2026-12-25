@@ -1,0 +1,45 @@
+# Logic: a successful sign-in through a protocol that cannot do MFA (IMAP, POP, SMTP AUTH and similar).
+#   With such a protocol a password alone is enough, whatever the MFA policy says.
+# False positives: printers and line-of-business apps that send mail with SMTP AUTH.
+# Tuning: add each known sender to KnownSenders as account plus address, so a stolen printer password
+#   used from somewhere else still fires. Failed attempts are left out on purpose: they are constant
+#   background noise on any tenant.
+id: 62fa6a5f-eca7-4777-ac94-cd6f7de229ab
+name: Sign-in with a legacy protocol
+description: Identifies a successful sign-in with a legacy protocol that cannot enforce MFA. Confirm that the sender is known, and block legacy authentication if it is not.
+severity: Medium
+status: Available
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - SigninLogs
+queryFrequency: 1h
+queryPeriod: 1h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - InitialAccess
+relevantTechniques:
+  - T1078.004
+query: |
+  let LegacyClients = dynamic(["Authenticated SMTP", "Autodiscover", "Exchange ActiveSync", "Exchange Web Services", "IMAP4", "MAPI Over HTTP", "Offline Address Book", "Other clients", "Outlook Anywhere (RPC over HTTP)", "POP3"]);
+  let KnownSenders = datatable(UserPrincipalName:string, IPAddress:string) [
+      "svc-scanner@pennine.example", "203.0.113.10"
+  ];
+  SigninLogs
+  | where ResultType == "0"
+  | where ClientAppUsed in~ (LegacyClients)
+  | join kind=leftanti KnownSenders on UserPrincipalName, IPAddress
+  | summarize StartTime = min(TimeGenerated), EndTime = max(TimeGenerated), SignIns = count()
+      by UserPrincipalName, IPAddress, ClientAppUsed, Location, UserAgent
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: UserPrincipalName
+  - entityType: IP
+    fieldMappings:
+      - identifier: Address
+        columnName: IPAddress
+version: 1.0.0
+kind: Scheduled

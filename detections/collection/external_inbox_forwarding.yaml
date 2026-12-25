@@ -1,0 +1,32 @@
+# OWNER PART: find mailboxes that send mail to an address outside the organisation.
+# Fill in the empty fields below, then explain your choices here. See docs/MY-PARTS.md.
+# Logic:
+# False positives:
+# Tuning:
+# Threshold and time window reasoning:
+id: ba0a8a8b-31f0-4d1b-8bb1-6dbf2ab7f3f3
+name: Mailbox forwarding to an external domain
+description: Identifies a mailbox that was set to forward mail to an address outside the organisation.
+severity:
+status: Available
+requiredDataConnectors:
+  - connectorId: Office365
+    dataTypes:
+      - OfficeActivity
+queryFrequency:
+queryPeriod:
+triggerOperator: gt
+triggerThreshold:
+tactics:
+  - Collection
+relevantTechniques:
+  - T1114.003
+# The query must return the entity columns named below. The tests read them.
+query: ""
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: UserId
+version: 1.0.0
+kind: Scheduled
