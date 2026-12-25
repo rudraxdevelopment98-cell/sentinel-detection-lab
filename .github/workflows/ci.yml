@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      kusto:
+        image: mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest
+        env:
+          ACCEPT_EULA: "Y"
+        ports:
+          - 8080:8080
+    env:
+      REQUIRE_KUSTO: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -e '.[dev]'
+      - run: ruff check . && ruff format --check .
+      - run: python -m lab validate
+      - name: Wait for the emulator
+        run: |
+          for attempt in $(seq 60); do
+            curl -sf -o /dev/null -X POST -H 'Content-Type: application/json' \
+              -d '{"csl":"print 1"}' http://localhost:8080/v1/rest/query && exit 0
+            sleep 2
+          done
+          exit 1
+      - run: python -m lab test
+      - run: pytest -ra
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner
