@@ -29,7 +29,7 @@ KQL analytics rules for Microsoft Sentinel, tested against synthetic logs. Progr
 - No invented results. Every number in the README comes from a command in the README.
 - Synthetic data is called synthetic. No secrets in the repo.
 - Plain functions first. No class, option or dependency until something needs it. Comments say why.
-- No banner comments, emoji or marketing words. No new documents beyond the ones listed above.
+- No banner comments, emoji or marketing words. No new documents beyond the ones listed above and GEMINI.md (handover).
 - AI only drafts summaries. It is off by default, and rules decide every alert.
 - Keep docs/AI-USAGE.md true. Never claim that the owner wrote something that was generated.
 - Do not deploy anything to Azure.
