@@ -1,0 +1,89 @@
+{
+ "name": "sentinel-detection-lab",
+ "description": "Finished rules only, tested against synthetic logs",
+ "domain": "enterprise-attack",
+ "versions": {
+  "attack": "16",
+  "navigator": "4.9.0",
+  "layer": "4.5"
+ },
+ "techniques": [
+  {
+   "techniqueID": "T1003.001",
+   "score": 1,
+   "comment": "lsass_dump"
+  },
+  {
+   "techniqueID": "T1070.001",
+   "score": 1,
+   "comment": "security_log_cleared"
+  },
+  {
+   "techniqueID": "T1078.004",
+   "score": 2,
+   "comment": "impossible_travel, legacy_auth_signin"
+  },
+  {
+   "techniqueID": "T1098.003",
+   "score": 1,
+   "comment": "privileged_role_assignment"
+  },
+  {
+   "techniqueID": "T1098.007",
+   "score": 1,
+   "comment": "new_local_admin"
+  },
+  {
+   "techniqueID": "T1110.001",
+   "score": 1,
+   "comment": "brute_force_success"
+  },
+  {
+   "techniqueID": "T1136.001",
+   "score": 1,
+   "comment": "new_local_admin"
+  },
+  {
+   "techniqueID": "T1528",
+   "score": 1,
+   "comment": "oauth_app_consent"
+  },
+  {
+   "techniqueID": "T1621",
+   "score": 1,
+   "comment": "mfa_fatigue"
+  },
+  {
+   "techniqueID": "T1003",
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1070",
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1078",
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1098",
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1110",
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1136",
+   "showSubtechniques": true
+  }
+ ],
+ "gradient": {
+  "colors": [
+   "#c6dbef",
+   "#2171b5"
+  ],
+  "minValue": 1,
+  "maxValue": 3
+ }
+}

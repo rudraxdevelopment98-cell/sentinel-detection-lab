@@ -1,0 +1,4 @@
+// Did the address used by the app also sign in to any account?
+SigninLogs
+| where IPAddress == "192.0.2.90"
+| project TimeGenerated, UserPrincipalName, ResultType

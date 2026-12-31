@@ -1,0 +1,16 @@
+[
+ {
+  "id": "Q0",
+  "name": "alert",
+  "query": "Synthetic alert",
+  "rows": [
+   {
+    "row": "Q0-1",
+    "Time": "2026-03-24T12:00:00Z",
+    "Title": "Encoded PowerShell command",
+    "Host": "LT-114.pennine.example",
+    "Source": "Synthetic alert, stands in for your rule until it is finished"
+   }
+  ]
+ }
+]

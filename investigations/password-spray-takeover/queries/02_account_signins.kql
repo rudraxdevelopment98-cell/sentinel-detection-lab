@@ -1,0 +1,5 @@
+// What did the account do before and after the alert, and from where?
+SigninLogs
+| where UserPrincipalName == "o.hughes@pennine.example"
+| project TimeGenerated, UserPrincipalName, IPAddress, Location, ClientAppUsed, AppDisplayName, ResultType, ResultDescription
+| order by TimeGenerated asc

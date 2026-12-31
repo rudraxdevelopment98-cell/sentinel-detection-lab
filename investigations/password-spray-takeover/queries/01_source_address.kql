@@ -1,0 +1,6 @@
+// Is this one odd sign-in, or part of something bigger? Everything from the address in the alert.
+SigninLogs
+| where IPAddress == "192.0.2.44"
+| summarize Attempts = count(), First = min(TimeGenerated), Last = max(TimeGenerated)
+    by UserPrincipalName, IPAddress, ClientAppUsed, ResultType
+| order by First asc

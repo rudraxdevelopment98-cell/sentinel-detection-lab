@@ -1,0 +1,53 @@
+# Logic: five failed MFA requests (500121) for one account inside ten minutes. Approved shows whether
+#   a sign-in from the same address succeeded within 30 minutes of the last failed request, which
+#   means the user probably gave in. An MFA prompt also means the password is already known.
+# False positives: a user whose phone is offline while they retry; a new phone that was not
+#   registered. Those usually stop after two or three attempts.
+# Tuning: a patient attacker sends one prompt an hour and stays under this rule. Lowering
+#   PromptThreshold to 3 catches more of them and also catches people who left the phone in another room.
+#   Number matching in Microsoft Authenticator is the real fix; this rule covers accounts without it.
+id: ea7cd26c-9ea8-4bed-8d12-80df26d36ad6
+name: Repeated MFA prompts in a short time
+description: Identifies an account with several failed MFA requests within ten minutes, which can mean an attacker who knows the password is prompting the user until they approve.
+severity: Medium
+status: Available
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - SigninLogs
+queryFrequency: 1h
+queryPeriod: 2h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - CredentialAccess
+relevantTechniques:
+  - T1621
+query: |
+  let PromptThreshold = 5;
+  let Window = 10m;
+  let Successes = SigninLogs
+  | where ResultType == "0"
+  | project UserPrincipalName, IPAddress, SuccessTime = TimeGenerated;
+  let Bursts = SigninLogs
+  | where ResultType == "500121"
+  | sort by UserPrincipalName asc, TimeGenerated asc
+  // Look back PromptThreshold - 1 rows. This is a sliding window; bin() would split a burst in two.
+  | extend FirstUser = prev(UserPrincipalName, PromptThreshold - 1), FirstTime = prev(TimeGenerated, PromptThreshold - 1)
+  | where FirstUser == UserPrincipalName and TimeGenerated - FirstTime <= Window
+  | summarize StartTime = min(FirstTime), EndTime = max(TimeGenerated), IPAddress = take_any(IPAddress) by UserPrincipalName;
+  Bursts
+  | join kind=leftouter Successes on UserPrincipalName, IPAddress
+  | summarize Approved = countif(SuccessTime between (EndTime .. (EndTime + 30m))) > 0
+      by StartTime, EndTime, UserPrincipalName, IPAddress
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: UserPrincipalName
+  - entityType: IP
+    fieldMappings:
+      - identifier: Address
+        columnName: IPAddress
+version: 1.0.0
+kind: Scheduled

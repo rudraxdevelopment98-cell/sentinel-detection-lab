@@ -1,0 +1,55 @@
+# Logic: a process command line that dumps the memory of lsass.exe, which holds credentials. Three
+#   shapes are covered: a dump tool pointed at lsass, comsvcs.dll MiniDump through rundll32 (built into
+#   Windows, so no tool has to be dropped), and well-known Mimikatz commands.
+# False positives: support staff who dump lsass for Microsoft on request. This should be rare enough
+#   to confirm each time.
+# Tuning: prefer the original file name over FileName, because renaming procdump.exe is trivial.
+#   This rule only sees command lines. A tool that opens lsass from its own code leaves nothing here;
+#   that needs OpenProcessApiCall events from DeviceEvents, which this lab does not generate.
+id: 3eee3f34-ea4f-436a-b88d-8b3dfd2d8e53
+name: LSASS memory dump from the command line
+description: Identifies commands that dump the memory of the LSASS process or run well-known credential theft tools. Treat every account that was signed in to the device as exposed.
+severity: High
+status: Available
+requiredDataConnectors:
+  - connectorId: MicrosoftThreatProtection
+    dataTypes:
+      - DeviceProcessEvents
+queryFrequency: 1h
+queryPeriod: 1h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - CredentialAccess
+relevantTechniques:
+  - T1003.001
+query: |
+  let DumpTools = dynamic(["procdump", "procdump64", "procdump.exe", "procdump64.exe"]);
+  DeviceProcessEvents
+  | extend OriginalName = tolower(ProcessVersionInfoOriginalFileName)
+  | extend Method = case(
+      (tolower(FileName) in (DumpTools) or OriginalName in (DumpTools)) and ProcessCommandLine has "lsass", "dump tool",
+      // MiniDump is exported as ordinal 24, so "#24" or "#+24" does the same without the word MiniDump.
+      ProcessCommandLine has "comsvcs" and (ProcessCommandLine has "MiniDump" or ProcessCommandLine matches regex @"#\+?0*24\b"), "comsvcs MiniDump",
+      ProcessCommandLine has_any ("sekurlsa::", "lsadump::", "privilege::debug"), "Mimikatz command",
+      "")
+  | where isnotempty(Method)
+  | project TimeGenerated, DeviceName, AccountName, AccountDomain, Method, FileName, OriginalName,
+      ProcessCommandLine, InitiatingProcessFileName
+entityMappings:
+  - entityType: Host
+    fieldMappings:
+      - identifier: HostName
+        columnName: DeviceName
+  - entityType: Account
+    fieldMappings:
+      - identifier: Name
+        columnName: AccountName
+      - identifier: NTDomain
+        columnName: AccountDomain
+  - entityType: Process
+    fieldMappings:
+      - identifier: CommandLine
+        columnName: ProcessCommandLine
+version: 1.0.0
+kind: Scheduled

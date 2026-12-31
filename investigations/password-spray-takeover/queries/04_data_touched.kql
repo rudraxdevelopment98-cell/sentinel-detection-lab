@@ -1,0 +1,5 @@
+// What was read or taken from the two addresses?
+OfficeActivity
+| where ClientIP in ("192.0.2.44", "192.0.2.61")
+| project TimeGenerated, UserId, Operation, ClientIP, Site_Url, SourceFileName
+| order by TimeGenerated asc

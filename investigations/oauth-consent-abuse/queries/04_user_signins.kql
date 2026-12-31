@@ -1,0 +1,6 @@
+// Was a password stolen as well? Look for sign-ins by these users that are not from their usual addresses.
+SigninLogs
+| where UserPrincipalName in ("f.begum@pennine.example", "i.khan@pennine.example")
+| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated)
+    by UserPrincipalName, IPAddress, Location, ResultType
+| order by UserPrincipalName asc, First asc

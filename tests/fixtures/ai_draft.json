@@ -1,0 +1,13 @@
+{
+ "timeline": [
+  {"text": "At 02:33 the password of o.hughes was accepted from 192.0.2.44 over Authenticated SMTP.", "rows": ["Q0-1"]},
+  {"text": "At 03:07 an Authenticator App was registered from 192.0.2.44.", "rows": ["Q3-1"]},
+  {"text": "4 files were downloaded from the Finance site.", "rows": ["Q4-4", "Q4-5", "Q4-6", "Q4-7"]},
+  {"text": "5 files were downloaded from the Finance site.", "rows": ["Q4-4", "Q4-5", "Q4-6", "Q4-7"]}
+ ],
+ "summary": [
+  {"text": "The account was then used from another address.", "rows": []},
+  {"text": "Mail was read at 03:10.", "rows": ["Q9-1"]},
+  {"text": "The activity looks legitimate.", "rows": ["Q2-1"]}
+ ]
+}

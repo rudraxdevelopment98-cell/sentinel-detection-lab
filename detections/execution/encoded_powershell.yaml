@@ -1,0 +1,32 @@
+# OWNER PART: find PowerShell started with an encoded command.
+# Fill in the empty fields below, then explain your choices here. See docs/MY-PARTS.md.
+# Logic:
+# False positives:
+# Tuning:
+# Threshold and time window reasoning:
+id: 6a4d2f7b-9b0e-4d57-8a53-1c1a5c2f6e90
+name: Encoded PowerShell command
+description: Identifies PowerShell that was started with an encoded command on a device.
+severity:
+status: Available
+requiredDataConnectors:
+  - connectorId: MicrosoftThreatProtection
+    dataTypes:
+      - DeviceProcessEvents
+queryFrequency:
+queryPeriod:
+triggerOperator: gt
+triggerThreshold:
+tactics:
+  - Execution
+relevantTechniques:
+  - T1059.001
+# The query must return the entity columns named below. The tests read them.
+query: ""
+entityMappings:
+  - entityType: Host
+    fieldMappings:
+      - identifier: HostName
+        columnName: DeviceName
+version: 1.0.0
+kind: Scheduled

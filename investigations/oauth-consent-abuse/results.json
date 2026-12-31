@@ -1,0 +1,207 @@
+[
+ {
+  "id": "Q0",
+  "name": "alert",
+  "query": "Output of detections rule oauth_app_consent at 2026-03-10T12:00:00Z",
+  "rows": [
+   {
+    "row": "Q0-1",
+    "TimeGenerated": "2026-03-10T11:14:02Z",
+    "UserPrincipalName": "f.begum@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "AppName": "Document Viewer Pro",
+    "AppId": "c2a1b6f4-77de-4b0f-a4c5-0e9d3b1f7a10",
+    "ConsentType": "Principal",
+    "RiskyGranted": [
+     "Mail.Read",
+     "Files.Read.All"
+    ],
+    "CorrelationId": "6927c7db-7d3c-4d4d-a5e4-b21a2e5d245f"
+   },
+   {
+    "row": "Q0-2",
+    "TimeGenerated": "2026-03-10T11:41:02Z",
+    "UserPrincipalName": "i.khan@pennine.example",
+    "IPAddress": "198.51.100.18",
+    "AppName": "Document Viewer Pro",
+    "AppId": "c2a1b6f4-77de-4b0f-a4c5-0e9d3b1f7a10",
+    "ConsentType": "Principal",
+    "RiskyGranted": [
+     "Mail.Read",
+     "Files.Read.All"
+    ],
+    "CorrelationId": "28bbd8ef-4868-4108-895e-dfe647a7fa61"
+   }
+  ]
+ },
+ {
+  "id": "Q1",
+  "name": "01_app_events",
+  "query": "// Everything the directory recorded about this app ID. The display name is chosen by the attacker, so it is not used.\nAuditLogs\n| where TargetResources has \"c2a1b6f4-77de-4b0f-a4c5-0e9d3b1f7a10\"\n| project TimeGenerated, OperationName, Result, UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName),\n    IPAddress = tostring(InitiatedBy.user.ipAddress), CorrelationId\n| order by TimeGenerated asc",
+  "rows": [
+   {
+    "row": "Q1-1",
+    "TimeGenerated": "2026-03-10T11:14:00Z",
+    "OperationName": "Add service principal",
+    "Result": "success",
+    "UserPrincipalName": "f.begum@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "CorrelationId": "6927c7db-7d3c-4d4d-a5e4-b21a2e5d245f"
+   },
+   {
+    "row": "Q1-2",
+    "TimeGenerated": "2026-03-10T11:14:01Z",
+    "OperationName": "Add delegated permission grant",
+    "Result": "success",
+    "UserPrincipalName": "f.begum@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "CorrelationId": "6927c7db-7d3c-4d4d-a5e4-b21a2e5d245f"
+   },
+   {
+    "row": "Q1-3",
+    "TimeGenerated": "2026-03-10T11:14:02Z",
+    "OperationName": "Consent to application",
+    "Result": "success",
+    "UserPrincipalName": "f.begum@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "CorrelationId": "6927c7db-7d3c-4d4d-a5e4-b21a2e5d245f"
+   },
+   {
+    "row": "Q1-4",
+    "TimeGenerated": "2026-03-10T11:41:01Z",
+    "OperationName": "Add delegated permission grant",
+    "Result": "success",
+    "UserPrincipalName": "i.khan@pennine.example",
+    "IPAddress": "198.51.100.18",
+    "CorrelationId": "28bbd8ef-4868-4108-895e-dfe647a7fa61"
+   },
+   {
+    "row": "Q1-5",
+    "TimeGenerated": "2026-03-10T11:41:02Z",
+    "OperationName": "Consent to application",
+    "Result": "success",
+    "UserPrincipalName": "i.khan@pennine.example",
+    "IPAddress": "198.51.100.18",
+    "CorrelationId": "28bbd8ef-4868-4108-895e-dfe647a7fa61"
+   }
+  ]
+ },
+ {
+  "id": "Q2",
+  "name": "02_app_activity",
+  "query": "// What did the app do with the access, and from where?\nOfficeActivity\n| where ClientAppId == \"c2a1b6f4-77de-4b0f-a4c5-0e9d3b1f7a10\"\n| summarize Events = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by UserId, Operation, ClientIP\n| order by First asc",
+  "rows": [
+   {
+    "row": "Q2-1",
+    "UserId": "f.begum@pennine.example",
+    "Operation": "MailItemsAccessed",
+    "ClientIP": "192.0.2.90",
+    "Events": 6,
+    "First": "2026-03-10T11:19:34Z",
+    "Last": "2026-03-10T12:04:24Z"
+   },
+   {
+    "row": "Q2-2",
+    "UserId": "i.khan@pennine.example",
+    "Operation": "MailItemsAccessed",
+    "ClientIP": "192.0.2.90",
+    "Events": 4,
+    "First": "2026-03-10T11:46:11Z",
+    "Last": "2026-03-10T12:12:46Z"
+   },
+   {
+    "row": "Q2-3",
+    "UserId": "f.begum@pennine.example",
+    "Operation": "FileDownloaded",
+    "ClientIP": "192.0.2.90",
+    "Events": 3,
+    "First": "2026-03-10T12:20:00Z",
+    "Last": "2026-03-10T12:22:00Z"
+   }
+  ]
+ },
+ {
+  "id": "Q3",
+  "name": "03_files_taken",
+  "query": "// Which files left?\nOfficeActivity\n| where ClientAppId == \"c2a1b6f4-77de-4b0f-a4c5-0e9d3b1f7a10\" and Operation == \"FileDownloaded\"\n| project TimeGenerated, UserId, Site_Url, SourceFileName, ClientIP\n| order by TimeGenerated asc",
+  "rows": [
+   {
+    "row": "Q3-1",
+    "TimeGenerated": "2026-03-10T12:20:00Z",
+    "UserId": "f.begum@pennine.example",
+    "Site_Url": "https://pennine.example/sites/Sales/",
+    "SourceFileName": "Contract - Northgate.docx",
+    "ClientIP": "192.0.2.90"
+   },
+   {
+    "row": "Q3-2",
+    "TimeGenerated": "2026-03-10T12:21:00Z",
+    "UserId": "f.begum@pennine.example",
+    "Site_Url": "https://pennine.example/sites/Sales/",
+    "SourceFileName": "Tender pricing 2026.xlsx",
+    "ClientIP": "192.0.2.90"
+   },
+   {
+    "row": "Q3-3",
+    "TimeGenerated": "2026-03-10T12:22:00Z",
+    "UserId": "f.begum@pennine.example",
+    "Site_Url": "https://pennine.example/sites/Sales/",
+    "SourceFileName": "Board pack March.pdf",
+    "ClientIP": "192.0.2.90"
+   }
+  ]
+ },
+ {
+  "id": "Q4",
+  "name": "04_user_signins",
+  "query": "// Was a password stolen as well? Look for sign-ins by these users that are not from their usual addresses.\nSigninLogs\n| where UserPrincipalName in (\"f.begum@pennine.example\", \"i.khan@pennine.example\")\n| summarize SignIns = count(), First = min(TimeGenerated), Last = max(TimeGenerated)\n    by UserPrincipalName, IPAddress, Location, ResultType\n| order by UserPrincipalName asc, First asc",
+  "rows": [
+   {
+    "row": "Q4-1",
+    "UserPrincipalName": "f.begum@pennine.example",
+    "IPAddress": "198.51.100.15",
+    "Location": "GB",
+    "ResultType": "0",
+    "SignIns": 2,
+    "First": "2026-03-09T08:00:51Z",
+    "Last": "2026-03-09T08:16:23Z"
+   },
+   {
+    "row": "Q4-2",
+    "UserPrincipalName": "f.begum@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "Location": "GB",
+    "ResultType": "0",
+    "SignIns": 2,
+    "First": "2026-03-10T07:38:25Z",
+    "Last": "2026-03-10T07:57:34Z"
+   },
+   {
+    "row": "Q4-3",
+    "UserPrincipalName": "i.khan@pennine.example",
+    "IPAddress": "198.51.100.18",
+    "Location": "GB",
+    "ResultType": "0",
+    "SignIns": 2,
+    "First": "2026-03-09T08:25:16Z",
+    "Last": "2026-03-09T08:45:13Z"
+   },
+   {
+    "row": "Q4-4",
+    "UserPrincipalName": "i.khan@pennine.example",
+    "IPAddress": "203.0.113.10",
+    "Location": "GB",
+    "ResultType": "0",
+    "SignIns": 2,
+    "First": "2026-03-10T08:06:39Z",
+    "Last": "2026-03-10T08:17:48Z"
+   }
+  ]
+ },
+ {
+  "id": "Q5",
+  "name": "05_address_in_signins",
+  "query": "// Did the address used by the app also sign in to any account?\nSigninLogs\n| where IPAddress == \"192.0.2.90\"\n| project TimeGenerated, UserPrincipalName, ResultType",
+  "rows": []
+ }
+]

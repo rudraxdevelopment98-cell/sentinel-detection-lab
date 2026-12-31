@@ -1,0 +1,6 @@
+// Did any other account get past the password check from either address?
+SigninLogs
+| where IPAddress in ("192.0.2.44", "192.0.2.61")
+| where UserPrincipalName != "o.hughes@pennine.example" and ResultType != "50126"
+| project TimeGenerated, UserPrincipalName, IPAddress, ResultType
+| order by TimeGenerated asc

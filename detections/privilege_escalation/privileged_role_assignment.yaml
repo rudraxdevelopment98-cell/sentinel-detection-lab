@@ -1,0 +1,50 @@
+# Logic: an account was given one of the Entra ID roles that can take over the tenant, either active
+#   or eligible through Privileged Identity Management (PIM).
+# False positives: planned admin changes. There should be few, and each should have a ticket.
+# Tuning: when an eligible admin activates a role, PIM itself writes an "Add member to role" event with
+#   MS-PIM as the initiator. Those are left out because the original eligible assignment already
+#   fired. If you do not review PIM activations elsewhere, remove that line.
+id: 6920341d-0e3d-41a6-85a6-ef2d57e3c4a4
+name: New assignment of a privileged Entra role
+description: Identifies an account that was given a role able to take over the tenant. Confirm the change with the person who made it, using a contact method other than email.
+severity: High
+status: Available
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - AuditLogs
+queryFrequency: 1h
+queryPeriod: 1h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - PrivilegeEscalation
+  - Persistence
+relevantTechniques:
+  - T1098.003
+query: |
+  let PrivilegedRoles = dynamic(["Global Administrator", "Privileged Role Administrator", "Privileged Authentication Administrator", "Security Administrator", "Exchange Administrator", "Application Administrator", "Cloud Application Administrator", "Conditional Access Administrator", "User Administrator"]);
+  AuditLogs
+  | where Category == "RoleManagement" and Result == "success"
+  | where OperationName in ("Add member to role", "Add eligible member to role")
+  | where tostring(InitiatedBy.app.displayName) != "MS-PIM"
+  | mv-apply Target = TargetResources on (where Target.type in ("User", "ServicePrincipal"))
+  | mv-apply Property = Target.modifiedProperties on (where Property.displayName == "Role.DisplayName")
+  // The value is stored with its own quotes: "\"Global Administrator\"".
+  | extend RoleName = trim('"', tostring(Property.newValue))
+  | where RoleName in (PrivilegedRoles)
+  | extend TargetAccount = iff(Target.type == "User", tostring(Target.userPrincipalName), tostring(Target.displayName))
+  | extend InitiatedByAccount = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+  | project TimeGenerated, OperationName, RoleName, TargetAccount, InitiatedByAccount,
+      IPAddress = tostring(InitiatedBy.user.ipAddress), CorrelationId
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: TargetAccount
+  - entityType: IP
+    fieldMappings:
+      - identifier: Address
+        columnName: IPAddress
+version: 1.0.0
+kind: Scheduled

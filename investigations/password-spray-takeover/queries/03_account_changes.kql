@@ -1,0 +1,7 @@
+// Did anyone change the account, for example its MFA methods or roles?
+AuditLogs
+| where tostring(InitiatedBy.user.userPrincipalName) == "o.hughes@pennine.example"
+    or TargetResources has "o.hughes@pennine.example"
+| project TimeGenerated, OperationName, Result, InitiatedBy = tostring(InitiatedBy.user.userPrincipalName),
+    IPAddress = tostring(InitiatedBy.user.ipAddress), AdditionalDetails
+| order by TimeGenerated asc

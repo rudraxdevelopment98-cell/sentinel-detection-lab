@@ -1,0 +1,5 @@
+// What did the app do with the access, and from where?
+OfficeActivity
+| where ClientAppId == "c2a1b6f4-77de-4b0f-a4c5-0e9d3b1f7a10"
+| summarize Events = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by UserId, Operation, ClientIP
+| order by First asc

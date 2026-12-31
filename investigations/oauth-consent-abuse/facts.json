@@ -1,0 +1,9 @@
+[
+ {"fact": "f.begum consented to the app at 11:14", "rows": [["Q0-1"], ["Q1-3"]], "mentions": ["f.begum", "11:14"]},
+ {"fact": "i.khan consented to the same app at 11:41", "rows": [["Q0-2"], ["Q1-5"]], "mentions": ["i.khan", "11:41"]},
+ {"fact": "The app could read mail and all files", "rows": [["Q0-1"], ["Q0-2"]], "mentions": ["Mail.Read", "Files.Read.All"]},
+ {"fact": "The app read the mail of f.begum from 192.0.2.90", "rows": [["Q2-1"]], "mentions": ["f.begum", "192.0.2.90"]},
+ {"fact": "The app read the mail of i.khan from 192.0.2.90", "rows": [["Q2-2"]], "mentions": ["i.khan", "192.0.2.90"]},
+ {"fact": "3 files were downloaded from the Sales site", "rows": [["Q3-1", "Q3-2", "Q3-3"]], "mentions": ["3", "Sales"]},
+ {"fact": "2 users gave consent", "rows": [["Q0-1", "Q0-2"], ["Q1-3", "Q1-5"]], "mentions": ["2"]}
+]

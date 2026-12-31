@@ -1,0 +1,21 @@
+{
+ "note": "Synthetic data from lab/generate.py",
+ "now": "2026-03-02T10:00:00Z",
+ "expect": {
+  "Host": [
+   "SRV-FILE01.pennine.example"
+  ],
+  "Account": [
+   "svc_update"
+  ]
+ },
+ "tables": {
+  "SecurityEvent": [
+   {"TimeGenerated": "2026-03-02T09:10:00Z", "EventID": 4720, "Activity": "4720 - A user account was created.", "Computer": "KIOSK-02.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent", "SubjectUserName": "adm-b.jones", "TargetSid": "S-1-5-21-1004336348-1177238915-682003330-1009", "TargetUserName": "kiosk"},
+   {"TimeGenerated": "2026-03-02T09:11:00Z", "EventID": 4732, "Activity": "4732 - A member was added to a security-enabled local group.", "Computer": "KIOSK-02.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent", "SubjectUserName": "adm-b.jones", "TargetSid": "S-1-5-32-545", "TargetUserName": "Users", "MemberSid": "S-1-5-21-1004336348-1177238915-682003330-1009"},
+   {"TimeGenerated": "2026-03-02T09:25:00Z", "EventID": 4732, "Activity": "4732 - A member was added to a security-enabled local group.", "Computer": "LT-107.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent", "SubjectUserName": "adm-b.jones", "TargetSid": "S-1-5-32-544", "TargetUserName": "Administrators", "MemberSid": "S-1-5-21-1004336348-1177238915-682003330-1133"},
+   {"TimeGenerated": "2026-03-02T09:40:00Z", "EventID": 4720, "Activity": "4720 - A user account was created.", "Computer": "SRV-FILE01.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent", "SubjectUserName": "h.ali", "TargetSid": "S-1-5-21-1004336348-1177238915-682003330-1021", "TargetUserName": "svc_update"},
+   {"TimeGenerated": "2026-03-02T09:42:00Z", "EventID": 4732, "Activity": "4732 - A member was added to a security-enabled local group.", "Computer": "SRV-FILE01.pennine.example", "Channel": "Security", "EventSourceName": "Microsoft-Windows-Security-Auditing", "Type": "SecurityEvent", "SubjectUserName": "h.ali", "TargetSid": "S-1-5-32-544", "TargetUserName": "Administrators", "MemberSid": "S-1-5-21-1004336348-1177238915-682003330-1021"}
+  ]
+ }
+}

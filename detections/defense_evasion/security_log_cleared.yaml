@@ -1,0 +1,44 @@
+# Logic: event 1102, which Windows writes as the first entry after the Security log is cleared. It
+#   cannot be avoided by the person who clears the log.
+# False positives: image builds that clear logs before a machine is captured.
+# Tuning: ImageBuild pairs the build host with its service account. Excluding the host alone would let
+#   anyone clear the log there. Logs that were already forwarded to Sentinel are not lost, so
+#   compare them with what is left on the machine.
+id: ee4ac23b-d0c5-471f-a2dd-32a87d4c4f22
+name: Windows Security log cleared
+description: Identifies a computer where the Windows Security log was cleared. Attackers do this to hide earlier activity, so review what the computer sent before the log was cleared.
+severity: High
+status: Available
+requiredDataConnectors:
+  - connectorId: WindowsSecurityEvents
+    dataTypes:
+      - SecurityEvent
+queryFrequency: 1h
+queryPeriod: 1h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - DefenseEvasion
+relevantTechniques:
+  - T1070.001
+query: |
+  let ImageBuild = datatable(Computer:string, SubjectUserName:string) [
+      "IMGBUILD01.pennine.example", "svc-imagebuild"
+  ];
+  SecurityEvent
+  | where EventID == 1102
+  | join kind=leftanti ImageBuild on Computer, SubjectUserName
+  | project TimeGenerated, Computer, SubjectUserName, SubjectDomainName, Activity
+entityMappings:
+  - entityType: Host
+    fieldMappings:
+      - identifier: HostName
+        columnName: Computer
+  - entityType: Account
+    fieldMappings:
+      - identifier: Name
+        columnName: SubjectUserName
+      - identifier: NTDomain
+        columnName: SubjectDomainName
+version: 1.0.0
+kind: Scheduled

@@ -1,0 +1,56 @@
+# Logic: a successful "Consent to application" where the granted scopes let the app read mail or files
+#   and keep access with a refresh token (offline_access). The scope list is text inside
+#   modifiedProperties, so it has to be cut out before it can be compared.
+# False positives: a genuine productivity app that a user connects to their mailbox.
+# Tuning: add the client ID of each reviewed app to ApprovedApps. In a real workspace this belongs in a
+#   watchlist. Match on the ID and never on the display name, because an attacker chooses the name.
+#   Blocking user consent in Entra ID removes most of what this rule looks for.
+id: 540f52e5-93a4-45e0-9f8e-bc0b9b6d7b16
+name: Consent to an app that can read mail or files
+description: Identifies consent to an application that is not on the approved list and that asks for lasting access to mail or files. Such an app keeps its access after a password reset.
+severity: Medium
+status: Available
+requiredDataConnectors:
+  - connectorId: AzureActiveDirectory
+    dataTypes:
+      - AuditLogs
+queryFrequency: 1h
+queryPeriod: 1h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+  - CredentialAccess
+relevantTechniques:
+  - T1528
+query: |
+  let ApprovedApps = dynamic(["5d0c1f5e-0f6a-4c3e-9d53-6c1f0a7be001"]);
+  let RiskyScopes = dynamic(["Mail.Read", "Mail.ReadWrite", "Mail.Send", "MailboxSettings.ReadWrite", "Files.Read.All", "Files.ReadWrite.All"]);
+  AuditLogs
+  | where OperationName == "Consent to application" and Result == "success"
+  | mv-apply Target = TargetResources on (where Target.type == "ServicePrincipal")
+  | mv-apply Property = Target.modifiedProperties on (where Property.displayName == "ConsentAction.Permissions")
+  // A changed grant is logged as "old => new". Only the part after the arrow was granted now.
+  | extend Granted = tostring(split(tostring(Property.newValue), "=>")[-1])
+  | extend Scopes = split(trim(" ", extract(@"Scope:\s*([^,\]]+)", 1, Granted)), " ")
+  | extend ConsentType = extract(@"ConsentType:\s*(\w+)", 1, Granted)
+  | extend AppId = tostring(Target.id), AppName = tostring(Target.displayName)
+  | extend RiskyGranted = set_intersect(Scopes, RiskyScopes)
+  | where array_length(RiskyGranted) > 0 and set_has_element(Scopes, "offline_access")
+  | where AppId !in (ApprovedApps)
+  | project TimeGenerated, UserPrincipalName = tostring(InitiatedBy.user.userPrincipalName),
+      IPAddress = tostring(InitiatedBy.user.ipAddress), AppName, AppId, ConsentType, RiskyGranted, CorrelationId
+entityMappings:
+  - entityType: Account
+    fieldMappings:
+      - identifier: FullName
+        columnName: UserPrincipalName
+  - entityType: IP
+    fieldMappings:
+      - identifier: Address
+        columnName: IPAddress
+  - entityType: CloudApplication
+    fieldMappings:
+      - identifier: Name
+        columnName: AppName
+version: 1.0.0
+kind: Scheduled
